@@ -5,6 +5,8 @@ const required=['SITE_URL','GITHUB_CLIENT_ID','GITHUB_CLIENT_SECRET','ADMIN_GITH
 function config() {
   if (required.some(k=>!process.env[k]) || process.env.SESSION_SECRET.length<32) throw Object.assign(new Error('관리자 연결 설정이 필요합니다.'),{status:503});
   const c=Object.fromEntries(required.map(k=>[k,process.env[k]]));
+  // Copy/pasted configuration may contain trailing spaces or a newline.
+  for(const k of ['SITE_URL','GITHUB_CLIENT_ID','ADMIN_GITHUB_LOGIN','GITHUB_REPOSITORY','GITHUB_BRANCH'])c[k]=c[k].trim();
   c.SITE_URL=new URL(c.SITE_URL).origin;
   if(!/^https:\/\//.test(c.SITE_URL) || !/^[\w.-]+\/[\w.-]+$/.test(c.GITHUB_REPOSITORY)) throw Object.assign(new Error('사이트 주소 또는 저장소 설정을 확인해 주세요.'),{status:503});
   return c;
@@ -22,7 +24,7 @@ function cookie(name,value,age){return `${name}=${value}; Path=/api; HttpOnly; S
 function error(status,message){throw Object.assign(new Error(message),{status});}
 async function github(token,path,method='GET',body) {
   const r=await fetch(`https://api.github.com${path}`,{method,headers:{Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(20000)});
-  if(!r.ok){if(r.status===401)error(401,'로그인이 만료되었습니다. 다시 로그인해 주세요.');if(r.status===409||r.status===422)error(409,'저장소가 변경되었습니다. 최신 게시본을 불러온 뒤 다시 시도해 주세요.');error(502,`GitHub 요청을 완료하지 못했습니다 (${r.status}). 앱 권한과 저장소 설정을 확인해 주세요.`);}
+  if(!r.ok){if(r.status===401)error(401,'로그인이 만료되었습니다. 다시 로그인해 주세요.');if(r.status===409||r.status===422)error(409,'저장소가 변경되었습니다. 최신 게시본을 불러온 뒤 다시 시도해 주세요.');throw Object.assign(new Error(`GitHub 요청을 완료하지 못했습니다 (${r.status}). 앱 권한과 저장소 설정을 확인해 주세요.`),{status:502,githubStatus:r.status});}
   return r.status===204?null:r.json();
 }
 async function readBody(req) {
@@ -30,11 +32,13 @@ async function readBody(req) {
   let raw='',size=0;for await(const b of req){size+=b.length;if(size>4300000)error(413,'요청이 너무 큽니다.');raw+=b;}try{return JSON.parse(raw)}catch{error(400,'잘못된 요청입니다.');}
 }
 async function snapshot(c,s) {
-  const root=`/repos/${c.GITHUB_REPOSITORY}`,ref=await github(s.token,`${root}/git/ref/heads/${encodeURIComponent(c.GITHUB_BRANCH)}`),commit=await github(s.token,`${root}/git/commits/${ref.object.sha}`),tree=await github(s.token,`${root}/git/trees/${commit.tree.sha}?recursive=1`);
+  const root=`/repos/${c.GITHUB_REPOSITORY}`;
+  const read=async(path,label)=>{try{return await github(s.token,path)}catch(e){if(e.githubStatus===404)error(502,`${label} 읽기 실패 (404) · 저장소: ${c.GITHUB_REPOSITORY} · 브랜치: ${JSON.stringify(c.GITHUB_BRANCH)}. Vercel의 GITHUB_BRANCH가 main인지, GitHub App에 이 저장소의 Contents 읽기/쓰기 권한이 있는지 확인해 주세요.`);throw e;}};
+  const ref=await read(`${root}/git/ref/heads/${encodeURIComponent(c.GITHUB_BRANCH)}`,'브랜치'),commit=await read(`${root}/git/commits/${ref.object.sha}`,'커밋'),tree=await read(`${root}/git/trees/${commit.tree.sha}?recursive=1`,'파일 목록');
   if(tree.truncated)error(503,'저장소 파일 목록이 너무 큽니다.');
   const entry=tree.tree.find(x=>x.path===DATA);
   if(!entry)error(409,'초기 연결 파일이 아직 GitHub에 배포되지 않았습니다.');
-  const blob=await github(s.token,`${root}/git/blobs/${entry.sha}`);
+  const blob=await read(`${root}/git/blobs/${entry.sha}`,'THEIA 게시 데이터');
   return {root,head:ref.object.sha,tree:commit.tree.sha,files:tree.tree,blob:entry.sha,project:JSON.parse(Buffer.from(blob.content,'base64').toString())};
 }
 async function handler(req,res) {

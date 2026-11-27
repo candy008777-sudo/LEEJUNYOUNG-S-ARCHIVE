@@ -4,6 +4,10 @@ const handler=require('../api/admin.js');const seed=require('../content/projects
 const secret='test-only-secret-'.repeat(4);
 Object.assign(process.env,{SITE_URL:'https://portfolio.example',GITHUB_CLIENT_ID:'test',GITHUB_CLIENT_SECRET:'test',ADMIN_GITHUB_LOGIN:'owner',GITHUB_REPOSITORY:'owner/repo',GITHUB_BRANCH:'main',SESSION_SECRET:secret});
 function session(extra={}){return handler._test.seal({token:'test-token',login:'owner',id:12,csrf:'csrf',exp:Date.now()+60000,...extra},secret);}
+test('pasted branch whitespace is normalized without altering secrets',()=>{
+  const prior=process.env.GITHUB_BRANCH;process.env.GITHUB_BRANCH=' main\n';
+  try{assert.equal(handler._test.config().GITHUB_BRANCH,'main');assert.equal(handler._test.config().SESSION_SECRET,secret);}finally{process.env.GITHUB_BRANCH=prior;}
+});
 async function request(action,{method='GET',body,authenticated=true,csrf='csrf',origin='https://portfolio.example',cookie}={}){
   const req={url:`/api/admin?action=${action}`,method,body,headers:{cookie:cookie??(authenticated?'archive_session='+session():''),origin,'x-csrf-token':csrf}};
   const res={statusCode:200,headers:{},setHeader(k,v){this.headers[k]=v},end(s){this.body=s}};await handler(req,res);return {...res,data:res.body?JSON.parse(res.body):null};
