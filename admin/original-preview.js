@@ -26,4 +26,4 @@ async function loadOriginals(){try{
  projects=await Promise.all(catalog.map(async item=>{const response=await fetch(sourceBase+'content/projects/'+item.id+'.json',{cache:'no-store'});if(!response.ok)throw Error(item.id);const p=await response.json();return {...p,file:p.id,blocks:p.blocks.map(b=>({...b,id:uid(),src:b.src?new URL(b.src,sourceBase).href:''}))}}));
  try{const saved=JSON.parse(localStorage.getItem(originalKey));if(Array.isArray(saved)&&saved.length){for(const p of saved){if(!Array.isArray(p.blocks))continue;const i=projects.findIndex(x=>x.id===p.id);if(i>=0)projects[i]={...projects[i],...p,cover:p.cover||projects[i].cover};else if(/^project-[a-z0-9-]+$/.test(p.id))projects.push(p)}}}catch{}
  current=projects[0].id;render();$('#status').textContent='프로젝트 불러옴';window.archiveOriginalsLoaded=true;window.dispatchEvent(new Event('archive:loaded'));
- }catch(e){$('.notice').textContent='프로젝트 데이터를 불러오지 못했습니다. 새로고침해 주세요.';console.error(e)}}loadOriginals();
+ }catch(e){$('.notice').textContent='프로젝트 데이터를 불러오지 못했습니다. 새로고침해 주세요.';console.error(e);window.dispatchEvent(new Event('archive:load-error'))}}loadOriginals();
