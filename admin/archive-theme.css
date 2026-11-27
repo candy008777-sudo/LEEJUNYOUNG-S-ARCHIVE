@@ -108,3 +108,16 @@ body.block-studio {
 .block-studio .inserter {background: #f9f9f9; box-shadow: 0 8px 24px #0000000d;}
 .block-studio .add-block button {background: transparent;}
 .block-studio #toast {background: #111; color: #f9f9f9; border-radius: 0;}
+
+/* Match the site's content typography before the preview iframe finishes loading. */
+body.block-studio.live-editor #title{font-family:Helvetica,Arial,sans-serif;font-size:24px;font-weight:300;font-style:normal;line-height:1.4;letter-spacing:normal;color:#241e1e;border-radius:0;margin-bottom:20px}
+body.block-studio.live-editor #intro,body.block-studio.live-editor .block textarea{font-family:SUIT,Helvetica,Arial,sans-serif;font-size:14pt;font-weight:300;font-style:normal;line-height:1.4;letter-spacing:normal;color:#241e1e;border-radius:0}
+.block-studio .project-metadata{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:16px;margin-bottom:28px}
+.block-studio .project-metadata label{display:flex;gap:8px;font:400 12px/1.4 Helvetica,Arial,sans-serif;color:#666}
+.block-studio .project-metadata input,.block-studio .project-metadata select{width:100%;font:400 14px/1.4 Helvetica,Arial,sans-serif;color:#111;background:transparent;border:1px solid #ccc;border-radius:0;padding:10px}
+.block-studio #toggle-list{margin-left:12px;white-space:nowrap;flex-shrink:0}
+.block-studio .studio-mark{padding-left:0}
+.block-studio > aside .brand{display:none}
+.block-studio > aside .side-label{margin-top:0}
+@media(max-width:1100px){.block-studio .archive-editor-label{display:none}.block-studio .actions{gap:5px}.block-studio .studio-mark{font-size:16px}}
+@media(max-width:800px){.block-studio #toggle-list{display:block;font-size:12px;margin-left:8px}.block-studio:not(.list-hidden)>aside{display:flex;position:fixed;inset:64px auto 0 0;width:235px;z-index:25;box-shadow:8px 0 24px #0001}.block-studio main>header{height:auto;min-height:64px;flex-wrap:wrap}.block-studio .project-metadata{grid-template-columns:minmax(0,1fr) 90px}}
