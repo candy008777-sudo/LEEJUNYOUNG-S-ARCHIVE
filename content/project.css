@@ -3,7 +3,7 @@
 .cms-web,.cms-mobile {white-space:pre-wrap;overflow-wrap:break-word}
 .cms-mobile {display:none}
 @media(max-width:767px) {
-  .project-page .project-heading > p {font-size:14pt}
+  .project-page .project-heading > p {font-size:24px}
   .mobile-stacked-title > span {display:block}
   .cms-web {display:none}
   .cms-mobile {display:inline}

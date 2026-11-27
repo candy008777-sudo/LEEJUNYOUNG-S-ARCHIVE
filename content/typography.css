@@ -1,0 +1,24 @@
+/* Shared detail-page typography, matching the original Sheer page. */
+.project-page .project-heading > p {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 300;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+.project-page .project-intro,
+.project-page .project-copy p,
+.project-page .project-rules ol,
+.project-page .project-footer p,
+.project-page .sheer-footer p {
+  font-family: SUIT, Helvetica, Arial, sans-serif;
+  font-size: 14pt;
+  font-weight: 300;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+@media (max-width: 767px) {
+  .project-page .mobile-stacked-title > span { display: block; }
+}
