@@ -1,0 +1,31 @@
+{
+  "id": "makeup-thumbnails",
+  "title": "GLOW UP 메이크업 썸네일",
+  "category": "AI / IMAGE",
+  "year": "2026",
+  "intro": "2D 메이크업 썸네일을 생성형 AI 기반의 실사형 비주얼로 전환했습니다.\n작은 모바일 화면에서도 각 메이크업의 특징이 명확하게 구분되도록 카테고리별 표현과\n이미지 품질을 최적화하고총 92종의 서비스용 썸네일을 제작했습니다.",
+  "introMobile": "2D 메이크업 썸네일을 생성형 AI 기반의 실사형 비주얼로 전환했습니다.\n작은 모바일 화면에서도 각 메이크업의 특징이 명확하게 구분되도록 카테고리별 표현과\n이미지 품질을 최적화하고총 92종의 서비스용 썸네일을 제작했습니다.",
+  "bg": "#f9f9f9",
+  "fg": "#241e1e",
+  "cover": "images/makeup-thumbnails/makeup-thumb.webp",
+  "blocks": [
+    {
+      "type": "image",
+      "source": "0",
+      "src": "images/makeup-thumbnails/makeup_1.webp",
+      "alt": "GLOW UP 메이크업 썸네일 메인 비주얼"
+    },
+    {
+      "type": "image",
+      "source": "1",
+      "src": "images/makeup-thumbnails/makeup_2.webp",
+      "alt": "GLOW UP 메이크업 카테고리별 썸네일 디자인"
+    },
+    {
+      "type": "image",
+      "source": "2",
+      "src": "images/makeup-thumbnails/makeup_3.webp",
+      "alt": "GLOW UP 메이크업 서비스 썸네일 상세 이미지"
+    }
+  ]
+}

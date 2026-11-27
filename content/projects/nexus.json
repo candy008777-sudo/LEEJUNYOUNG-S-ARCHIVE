@@ -1,0 +1,65 @@
+{
+  "id": "nexus",
+  "title": "NEXUS",
+  "category": "BRAND EXPERIENCE",
+  "year": "2025",
+  "intro": "NEXUS는 일상적인 거울에 디지털 경험을 연결한 스마트 미러 브랜드입니다. 스마트 필름을 통해 평소에는 거울로,\n필요할 때는 개인에게 필요한 정보를 제공하는 디지털 인터페이스로 전환됩니다.\n일상과 기술이 자연스럽게 이어지는 새로운 정보 경험을 제안합니다.",
+  "introMobile": "NEXUS는 일상적인 거울에 디지털 경험을 연결한 스마트 미러 브랜드입니다. 스마트 필름을 통해 평소에는 거울로,\n필요할 때는 개인에게 필요한 정보를 제공하는 디지털 인터페이스로 전환됩니다.\n일상과 기술이 자연스럽게 이어지는 새로운 정보 경험을 제안합니다.",
+  "bg": "#f9f9f9",
+  "fg": "#241e1e",
+  "cover": "images/nexus/nexus_thumb.webp",
+  "blocks": [
+    {
+      "type": "image",
+      "source": "0",
+      "src": "images/nexus/nexus-1.webp",
+      "alt": "연한 하늘색 배경에 버건디색 NEXUS 로고"
+    },
+    {
+      "type": "special",
+      "source": "1",
+      "label": "호버 인터랙션"
+    },
+    {
+      "type": "image",
+      "source": "2",
+      "src": "images/nexus/nexus-3.webp",
+      "alt": "NEXUS 브랜드 디자인 이미지 3"
+    },
+    {
+      "type": "special",
+      "source": "3",
+      "label": "호버 인터랙션"
+    },
+    {
+      "type": "video",
+      "source": "4",
+      "src": "images/nexus/nexus_5.mp4",
+      "alt": "프로젝트 이미지"
+    },
+    {
+      "type": "image",
+      "source": "5",
+      "src": "images/nexus/nexus_6.webp",
+      "alt": "NEXUS 브랜드 디자인 이미지 6"
+    },
+    {
+      "type": "image",
+      "source": "6",
+      "src": "images/nexus/nexus_7.webp",
+      "alt": "NEXUS 브랜드 디자인 이미지 7"
+    },
+    {
+      "type": "image",
+      "source": "7",
+      "src": "images/nexus/nexus_8.webp",
+      "alt": "NEXUS 브랜드 디자인 이미지 8"
+    },
+    {
+      "type": "image",
+      "source": "8",
+      "src": "images/nexus/nexus_9.webp",
+      "alt": "NEXUS 브랜드 디자인 이미지 9"
+    }
+  ]
+}

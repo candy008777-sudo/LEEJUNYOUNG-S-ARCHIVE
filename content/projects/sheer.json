@@ -1,0 +1,67 @@
+{
+  "id": "sheer",
+  "title": "Sheer",
+  "category": "BRAND EXPERIENCE",
+  "year": "2025",
+  "intro": "SHEER는 복잡한 뷰티 루틴을 덜어내고 가볍고 정제된 아름다움을 제안하는 데일리 코스메틱 브랜드입니다.\n‘가볍게 한 겹이면 충분하다’는 슬로건 아래 톤업 선크림을 중심으로 여러 단계의 메이크업 없이도 자연스럽고\n정돈된 인상을 완성할 수 있도록 설계했습니다. 가벼운 사용감과 절제된 비주얼을 통해 SHEER만의\n섬세하고 고급스러운 브랜드 이미지를 전달합니다.",
+  "introMobile": "SHEER는 복잡한 뷰티 루틴을 덜어내고 가볍고 정제된 아름다움을 제안하는 데일리 코스메틱 브랜드입니다.\n‘가볍게 한 겹이면 충분하다’는 슬로건 아래 톤업 선크림을 중심으로 여러 단계의 메이크업 없이도 자연스럽고\n정돈된 인상을 완성할 수 있도록 설계했습니다. 가벼운 사용감과 절제된 비주얼을 통해 SHEER만의\n섬세하고 고급스러운 브랜드 이미지를 전달합니다.",
+  "bg": "#f9f9f9",
+  "fg": "#241e1e",
+  "cover": "images/sheer/sheer-thumb.webp",
+  "blocks": [
+    {
+      "type": "image",
+      "source": "0",
+      "src": "images/sheer/sheer-1.webp",
+      "alt": "Sheer 톤업 선크림 브랜드 메인 비주얼"
+    },
+    {
+      "type": "video",
+      "source": "1",
+      "src": "images/sheer/sheer-2.mp4",
+      "alt": "프로젝트 이미지"
+    },
+    {
+      "type": "image",
+      "source": "2",
+      "src": "images/sheer/sheer-3.webp",
+      "alt": "Sheer 브랜드 타이포그래피 시스템"
+    },
+    {
+      "type": "video",
+      "source": "3",
+      "src": "images/sheer/sheer-4.mp4",
+      "alt": "프로젝트 이미지"
+    },
+    {
+      "type": "video",
+      "source": "4",
+      "src": "images/sheer/sheer-5.mp4",
+      "alt": "프로젝트 이미지"
+    },
+    {
+      "type": "image",
+      "source": "5",
+      "src": "images/sheer/sheer-6.webp",
+      "alt": "Sheer 소셜 미디어 디자인"
+    },
+    {
+      "type": "image",
+      "source": "6",
+      "src": "images/sheer/sheer-7.webp",
+      "alt": "Sheer 제품 이미지 시리즈"
+    },
+    {
+      "type": "image",
+      "source": "7",
+      "src": "images/sheer/sheer-8.webp",
+      "alt": "Sheer 포스터 디자인"
+    },
+    {
+      "type": "image",
+      "source": "8",
+      "src": "images/sheer/sheer-9.webp",
+      "alt": "Sheer 플래그십 스토어 디자인"
+    }
+  ]
+}

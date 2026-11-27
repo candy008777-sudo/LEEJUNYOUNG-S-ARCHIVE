@@ -1,0 +1,51 @@
+[
+  {
+    "id": "glow-up",
+    "title": "GLOW UP 추구미 이미지",
+    "category": "AI / IMAGE",
+    "year": "2026",
+    "cover": "images/glow-up/glow-up-thumb.webp"
+  },
+  {
+    "id": "makeup-thumbnails",
+    "title": "GLOW UP 메이크업 썸네일",
+    "category": "AI / IMAGE",
+    "year": "2026",
+    "cover": "images/makeup-thumbnails/makeup-thumb.webp"
+  },
+  {
+    "id": "theia",
+    "title": "THEIA",
+    "category": "BRAND EXPERIENCE",
+    "year": "2025",
+    "cover": "images/theia/theia-thumb.webp"
+  },
+  {
+    "id": "sheer",
+    "title": "Sheer",
+    "category": "BRAND EXPERIENCE",
+    "year": "2025",
+    "cover": "images/sheer/sheer-thumb.webp"
+  },
+  {
+    "id": "hanacard",
+    "title": "하나카드 plate 디자인",
+    "category": "GRAPHIC DESIGN",
+    "year": "2025",
+    "cover": "images/hanacard/hanacard-thumb.webp"
+  },
+  {
+    "id": "nexus",
+    "title": "NEXUS",
+    "category": "BRAND EXPERIENCE",
+    "year": "2025",
+    "cover": "images/nexus/nexus_thumb.webp"
+  },
+  {
+    "id": "space-disasters",
+    "title": "우주의 재난재해",
+    "category": "EDITORIAL",
+    "year": "2023",
+    "cover": "images/space/space-thumb.webp"
+  }
+]

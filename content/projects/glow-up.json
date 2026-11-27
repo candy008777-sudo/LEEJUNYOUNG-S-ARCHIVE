@@ -1,0 +1,24 @@
+{
+  "id": "glow-up",
+  "title": "GLOW UP 추구미 이미지",
+  "category": "AI / IMAGE",
+  "year": "2026",
+  "intro": "GLOW UP 서비스에 적용될 추구미 이미지를 생성형 AI로 제작했습니다.\n전체 28개 스타일 중 15개 스타일을 담당했으며 각 기획 키워드의 분위기와 특징을 인물, 스타일링, 공간, 색감 등의\n시각 요소로 구체화해 총 75종의 서비스 이미지를 제작했습니다.",
+  "introMobile": "GLOW UP 서비스에 적용될 추구미 이미지를 생성형 AI로 제작했습니다.\n전체 28개 스타일 중 15개 스타일을 담당했으며 각 기획 키워드의 분위기와 특징을 인물, 스타일링, 공간, 색감 등의\n시각 요소로 구체화해 총 75종의 서비스 이미지를 제작했습니다.",
+  "bg": "#f9f9f9",
+  "fg": "#241e1e",
+  "cover": "images/glow-up/glow-up-thumb.webp",
+  "blocks": [
+    {
+      "type": "image",
+      "source": "0",
+      "src": "images/glow-up/glow-up-intro.webp",
+      "alt": "GLOW UP 추구미 이미지 스타일 콜라주"
+    },
+    {
+      "type": "special",
+      "source": "1",
+      "label": "카드 갤러리"
+    }
+  ]
+}

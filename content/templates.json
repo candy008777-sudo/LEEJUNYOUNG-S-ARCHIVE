@@ -1,0 +1,272 @@
+{
+  "glow-up": {
+    "bodyClass": "project-page glow-page",
+    "mainClass": "",
+    "headerClass": "glow-header",
+    "blocks": {
+      "0": {
+        "type": "image",
+        "source": "0",
+        "src": "images/glow-up/glow-up-intro.webp",
+        "alt": "GLOW UP 추구미 이미지 스타일 콜라주",
+        "html": "<figure class=\"glow-hero\">\n    <img src=\"images/glow-up/glow-up-intro.webp\" alt=\"GLOW UP 추구미 이미지 스타일 콜라주\" width=\"2784\" height=\"1566\" decoding=\"async\">\n  </figure>"
+      },
+      "1": {
+        "type": "special",
+        "source": "1",
+        "label": "카드 갤러리",
+        "html": "<section class=\"glow-scroll\" aria-label=\"GLOW UP 이미지 카테고리 갤러리\">\n    <section class=\"glow-stage\" aria-live=\"polite\">\n      <p class=\"glow-category\">boho traveler</p>\n\n      <div class=\"glow-fan\">\n        <figure class=\"glow-card glow-card--far-left\"><img alt=\"\"></figure>\n        <figure class=\"glow-card glow-card--left\"><img alt=\"\"></figure>\n        <figure class=\"glow-card glow-card--center\"><img alt=\"\"></figure>\n        <figure class=\"glow-card glow-card--right\"><img alt=\"\"></figure>\n        <figure class=\"glow-card glow-card--far-right\"><img alt=\"\"></figure>\n      </div>\n\n      <p class=\"glow-counter\"><span>01</span> / 15</p>\n    </section>\n  </section>"
+      }
+    }
+  },
+  "makeup-thumbnails": {
+    "bodyClass": "project-page makeup-thumbnails-page",
+    "mainClass": "makeup-thumbnails-media-list",
+    "headerClass": "",
+    "blocks": {
+      "0": {
+        "type": "image",
+        "source": "0",
+        "src": "images/makeup-thumbnails/makeup_1.webp",
+        "alt": "GLOW UP 메이크업 썸네일 메인 비주얼",
+        "html": "<figure class=\"makeup-thumbnails-media\">\n      <img src=\"images/makeup-thumbnails/makeup_1.webp\" alt=\"GLOW UP 메이크업 썸네일 메인 비주얼\" width=\"2784\" height=\"1566\" decoding=\"async\">\n    </figure>"
+      },
+      "1": {
+        "type": "image",
+        "source": "1",
+        "src": "images/makeup-thumbnails/makeup_2.webp",
+        "alt": "GLOW UP 메이크업 카테고리별 썸네일 디자인",
+        "html": "<figure class=\"makeup-thumbnails-media\">\n      <img src=\"images/makeup-thumbnails/makeup_2.webp\" alt=\"GLOW UP 메이크업 카테고리별 썸네일 디자인\" width=\"2784\" height=\"3266\" decoding=\"async\">\n    </figure>"
+      },
+      "2": {
+        "type": "image",
+        "source": "2",
+        "src": "images/makeup-thumbnails/makeup_3.webp",
+        "alt": "GLOW UP 메이크업 서비스 썸네일 상세 이미지",
+        "html": "<figure class=\"makeup-thumbnails-media\">\n      <img src=\"images/makeup-thumbnails/makeup_3.webp\" alt=\"GLOW UP 메이크업 서비스 썸네일 상세 이미지\" width=\"2784\" height=\"14094\" decoding=\"async\" loading=\"lazy\">\n    </figure>"
+      }
+    }
+  },
+  "sheer": {
+    "bodyClass": "project-page sheer-page",
+    "mainClass": "sheer-media-list",
+    "headerClass": "",
+    "blocks": {
+      "0": {
+        "type": "image",
+        "source": "0",
+        "src": "images/sheer/sheer-1.webp",
+        "alt": "Sheer 톤업 선크림 브랜드 메인 비주얼",
+        "html": "<figure class=\"sheer-media\">\n      <img src=\"images/sheer/sheer-1.webp\" alt=\"Sheer 톤업 선크림 브랜드 메인 비주얼\" width=\"2784\" height=\"1566\" decoding=\"async\">\n    </figure>"
+      },
+      "1": {
+        "type": "video",
+        "source": "1",
+        "src": "images/sheer/sheer-2.mp4",
+        "alt": "프로젝트 이미지",
+        "html": "<figure class=\"sheer-media\">\n      <video autoplay muted loop playsinline preload=\"metadata\">\n          <source src=\"images/sheer/sheer-2.mp4?v=20260903-2\" type=\"video/mp4\">\n      </video>\n    </figure>"
+      },
+      "2": {
+        "type": "image",
+        "source": "2",
+        "src": "images/sheer/sheer-3.webp",
+        "alt": "Sheer 브랜드 타이포그래피 시스템",
+        "html": "<figure class=\"sheer-media\">\n      <img src=\"images/sheer/sheer-3.webp\" alt=\"Sheer 브랜드 타이포그래피 시스템\" width=\"2786\" height=\"730\" decoding=\"async\">\n    </figure>"
+      },
+      "3": {
+        "type": "video",
+        "source": "3",
+        "src": "images/sheer/sheer-4.mp4",
+        "alt": "프로젝트 이미지",
+        "html": "<figure class=\"sheer-media\">\n      <video autoplay muted loop playsinline preload=\"metadata\">\n        <source src=\"images/sheer/sheer-4.mp4\" type=\"video/mp4\">\n      </video>\n    </figure>"
+      },
+      "4": {
+        "type": "video",
+        "source": "4",
+        "src": "images/sheer/sheer-5.mp4",
+        "alt": "프로젝트 이미지",
+        "html": "<figure class=\"sheer-media\">\n      <video autoplay muted loop playsinline preload=\"metadata\">\n        <source src=\"images/sheer/sheer-5.mp4\" type=\"video/mp4\">\n      </video>\n    </figure>"
+      },
+      "5": {
+        "type": "image",
+        "source": "5",
+        "src": "images/sheer/sheer-6.webp",
+        "alt": "Sheer 소셜 미디어 디자인",
+        "html": "<figure class=\"sheer-media\">\n      <img src=\"images/sheer/sheer-6.webp\" alt=\"Sheer 소셜 미디어 디자인\" width=\"2786\" height=\"2014\" decoding=\"async\" loading=\"lazy\">\n    </figure>"
+      },
+      "6": {
+        "type": "image",
+        "source": "6",
+        "src": "images/sheer/sheer-7.webp",
+        "alt": "Sheer 제품 이미지 시리즈",
+        "html": "<figure class=\"sheer-media\">\n      <img src=\"images/sheer/sheer-7.webp\" alt=\"Sheer 제품 이미지 시리즈\" width=\"2786\" height=\"1658\" decoding=\"async\" loading=\"lazy\">\n    </figure>"
+      },
+      "7": {
+        "type": "image",
+        "source": "7",
+        "src": "images/sheer/sheer-8.webp",
+        "alt": "Sheer 포스터 디자인",
+        "html": "<figure class=\"sheer-media\">\n      <img src=\"images/sheer/sheer-8.webp\" alt=\"Sheer 포스터 디자인\" width=\"2784\" height=\"1520\" decoding=\"async\" loading=\"lazy\">\n    </figure>"
+      },
+      "8": {
+        "type": "image",
+        "source": "8",
+        "src": "images/sheer/sheer-9.webp",
+        "alt": "Sheer 플래그십 스토어 디자인",
+        "html": "<figure class=\"sheer-media\">\n      <img src=\"images/sheer/sheer-9.webp\" alt=\"Sheer 플래그십 스토어 디자인\" width=\"2784\" height=\"2758\" decoding=\"async\" loading=\"lazy\">\n    </figure>"
+      }
+    }
+  },
+  "hanacard": {
+    "bodyClass": "project-page hanacard-page",
+    "mainClass": "hanacard-media-list",
+    "headerClass": "",
+    "blocks": {
+      "0": {
+        "type": "image",
+        "source": "0",
+        "src": "images/hanacard/hanacard_1.webp",
+        "alt": "하나카드 지역화폐 Plate 디자인 메인 비주얼",
+        "html": "<figure class=\"hanacard-media\">\n      <img src=\"images/hanacard/hanacard_1.webp\" alt=\"하나카드 지역화폐 Plate 디자인 메인 비주얼\" width=\"2784\" height=\"1566\" decoding=\"async\">\n    </figure>"
+      },
+      "1": {
+        "type": "video",
+        "source": "1",
+        "src": "images/hanacard/hanacard_2.mp4",
+        "alt": "프로젝트 이미지",
+        "html": "<figure class=\"hanacard-media\">\n      <video autoplay muted loop playsinline preload=\"metadata\">\n        <source src=\"images/hanacard/hanacard_2.mp4\" type=\"video/mp4\">\n      </video>\n    </figure>"
+      },
+      "2": {
+        "type": "image",
+        "source": "2",
+        "src": "images/hanacard/hanacard_3.webp",
+        "alt": "하나카드 지역화폐 카드 디자인 시리즈",
+        "html": "<figure class=\"hanacard-media\">\n      <img src=\"images/hanacard/hanacard_3.webp\" alt=\"하나카드 지역화폐 카드 디자인 시리즈\" width=\"2784\" height=\"2460\" decoding=\"async\">\n    </figure>"
+      },
+      "3": {
+        "type": "image",
+        "source": "3",
+        "src": "images/hanacard/hanacard_4.webp",
+        "alt": "하나카드 지역화폐 옥외광고 디자인",
+        "html": "<figure class=\"hanacard-media\">\n      <img src=\"images/hanacard/hanacard_4.webp\" alt=\"하나카드 지역화폐 옥외광고 디자인\" width=\"2784\" height=\"1900\" decoding=\"async\" loading=\"lazy\">\n    </figure>"
+      },
+      "4": {
+        "type": "image",
+        "source": "4",
+        "src": "images/hanacard/hanacard_5.webp",
+        "alt": "하나카드 지역화폐 리플릿 디자인",
+        "html": "<figure class=\"hanacard-media\">\n      <img src=\"images/hanacard/hanacard_5.webp\" alt=\"하나카드 지역화폐 리플릿 디자인\" width=\"2784\" height=\"3038\" decoding=\"async\" loading=\"lazy\">\n    </figure>"
+      }
+    }
+  },
+  "nexus": {
+    "bodyClass": "project-page",
+    "mainClass": "nexus-media-list",
+    "headerClass": "",
+    "blocks": {
+      "0": {
+        "type": "image",
+        "source": "0",
+        "src": "images/nexus/nexus-1.webp",
+        "alt": "연한 하늘색 배경에 버건디색 NEXUS 로고",
+        "html": "<figure class=\"project-media\">\n      <img src=\"images/nexus/nexus-1.webp\" width=\"2784\" height=\"1566\" alt=\"연한 하늘색 배경에 버건디색 NEXUS 로고\" decoding=\"async\">\n    </figure>"
+      },
+      "1": {
+        "type": "special",
+        "source": "1",
+        "label": "호버 인터랙션",
+        "html": "<section class=\"nexus-values\" aria-label=\"Brand core value\">\n      <img src=\"images/nexus/nexus_2-1.webp\" width=\"2784\" height=\"3164\" alt=\"Brand core value: Connection, Clarity, Care, Comfort, Confidence\" decoding=\"async\">\n      <div class=\"nexus-value-targets\">\n        <button type=\"button\" data-state=\"2\" aria-label=\"Connection — 집 전체와 가족을 하나로\"></button>\n        <button type=\"button\" data-state=\"3\" aria-label=\"Clarity — 나와 데이터를 직관적으로 결합\"></button>\n        <button type=\"button\" data-state=\"4\" aria-label=\"Care — 건강, 교육, 일상을 케어하는 허브\"></button>\n        <button type=\"button\" data-state=\"5\" aria-label=\"Comfort — 집 안 어디서든 자연스럽게 스며듦\"></button>\n        <button type=\"button\" data-state=\"6\" aria-label=\"Confidence — 믿을 수 있는 삶의 동반자\"></button>\n      </div>\n    </section>"
+      },
+      "2": {
+        "type": "image",
+        "source": "2",
+        "src": "images/nexus/nexus-3.webp",
+        "alt": "NEXUS 브랜드 디자인 이미지 3",
+        "html": "<figure class=\"project-media\">\n      <img src=\"images/nexus/nexus-3.webp\" width=\"2784\" height=\"1566\" alt=\"NEXUS 브랜드 디자인 이미지 3\" decoding=\"async\" loading=\"lazy\">\n    </figure>"
+      },
+      "3": {
+        "type": "special",
+        "source": "3",
+        "label": "호버 인터랙션",
+        "html": "<section class=\"nexus-colors\" aria-label=\"NEXUS 브랜드 색상\">\n      <img src=\"images/nexus/nexus_4-1.webp\" width=\"2784\" height=\"1566\" alt=\"NEXUS lemon yellow 색상 미리보기\" decoding=\"async\" loading=\"lazy\">\n      <div class=\"nexus-color-targets\">\n        <button type=\"button\" data-state=\"1\" aria-label=\"Nexus lemon yellow\" aria-pressed=\"true\"></button>\n        <button type=\"button\" data-state=\"2\" aria-label=\"Nexus flex light blue\" aria-pressed=\"false\"></button>\n        <button type=\"button\" data-state=\"3\" aria-label=\"Nexus dark wine\" aria-pressed=\"false\"></button>\n      </div>\n    </section>"
+      },
+      "4": {
+        "type": "video",
+        "source": "4",
+        "src": "images/nexus/nexus_5.mp4",
+        "alt": "프로젝트 이미지",
+        "html": "<figure class=\"project-media\">\n      <video autoplay muted loop playsinline preload=\"metadata\" aria-label=\"NEXUS 브랜드 영상 5\">\n        <source src=\"images/nexus/nexus_5.mp4\" type=\"video/mp4\">\n      </video>\n    </figure>"
+      },
+      "5": {
+        "type": "image",
+        "source": "5",
+        "src": "images/nexus/nexus_6.webp",
+        "alt": "NEXUS 브랜드 디자인 이미지 6",
+        "html": "<figure class=\"project-media\">\n      <img src=\"images/nexus/nexus_6.webp\" width=\"2784\" height=\"2088\" loading=\"lazy\" alt=\"NEXUS 브랜드 디자인 이미지 6\" decoding=\"async\">\n    </figure>"
+      },
+      "6": {
+        "type": "image",
+        "source": "6",
+        "src": "images/nexus/nexus_7.webp",
+        "alt": "NEXUS 브랜드 디자인 이미지 7",
+        "html": "<figure class=\"project-media\">\n      <img src=\"images/nexus/nexus_7.webp\" width=\"2784\" height=\"1744\" loading=\"lazy\" alt=\"NEXUS 브랜드 디자인 이미지 7\" decoding=\"async\">\n    </figure>"
+      },
+      "7": {
+        "type": "image",
+        "source": "7",
+        "src": "images/nexus/nexus_8.webp",
+        "alt": "NEXUS 브랜드 디자인 이미지 8",
+        "html": "<figure class=\"project-media\">\n      <img src=\"images/nexus/nexus_8.webp\" width=\"2786\" height=\"1660\" loading=\"lazy\" alt=\"NEXUS 브랜드 디자인 이미지 8\" decoding=\"async\">\n    </figure>"
+      },
+      "8": {
+        "type": "image",
+        "source": "8",
+        "src": "images/nexus/nexus_9.webp",
+        "alt": "NEXUS 브랜드 디자인 이미지 9",
+        "html": "<figure class=\"project-media\">\n      <img src=\"images/nexus/nexus_9.webp\" width=\"2784\" height=\"1554\" loading=\"lazy\" alt=\"NEXUS 브랜드 디자인 이미지 9\" decoding=\"async\">\n    </figure>"
+      }
+    }
+  },
+  "space-disasters": {
+    "bodyClass": "project-page",
+    "mainClass": "",
+    "headerClass": "",
+    "blocks": {
+      "0": {
+        "type": "image",
+        "source": "0",
+        "src": "images/space/space-01.webp",
+        "alt": "우주의 재난재해 책 표지와 뒷표지 목업",
+        "html": "<figure class=\"project-media project-media--image\">\n      <img src=\"images/space/space-01.webp\" alt=\"우주의 재난재해 책 표지와 뒷표지 목업\" width=\"2784\" height=\"1658\" decoding=\"async\">\n    </figure>"
+      },
+      "1": {
+        "type": "text",
+        "source": "1",
+        "text": "Graphic\n우주의 재난재해라는 주제에 맞춰 각각의 재난재해 6개를 선의 형식으로 풀어낸 그래픽 모음입니다.",
+        "textMobile": "Graphic\n우주의 재난재해라는 주제에 맞춰 각각의 재난재해 6개를 선의 형식으로 풀어낸 그래픽 모음입니다.",
+        "html": "<section class=\"project-copy project-columns\" aria-labelledby=\"graphic-heading\">\n      <h1 id=\"graphic-heading\">Graphic</h1>\n      <p>우주의 재난재해라는 주제에 맞춰 각각의 재난재해 6개를 선의 형식으로 풀어낸 그래픽 모음입니다.</p>\n    </section>"
+      },
+      "2": {
+        "type": "image",
+        "source": "2",
+        "src": "images/space/space-02.webp",
+        "alt": "여섯 가지 우주 재난재해 선 그래픽",
+        "html": "<figure class=\"project-media project-media--image\">\n      <img src=\"images/space/space-02.webp\" alt=\"여섯 가지 우주 재난재해 선 그래픽\" width=\"2784\" height=\"1363\" decoding=\"async\">\n    </figure>"
+      },
+      "3": {
+        "type": "text",
+        "source": "3",
+        "text": "한글은 왼쪽 영문은 오른쪽에 배치하는 규칙을 사용하였습니다.\n각각 목록에 해당하는 그래픽을 페이지 위에 얹어 놓아 조금 더 풍요롭게 내용 전달을 도와주도록 표현하였습니다.\n6단락으로 그리드를 선정한 뒤 편집자의 의도에 맞추어 위 아래를 꽉 채워 사진을 정리하였습니다. 관련된 캡션은 오른쪽에 정리하였습니다.",
+        "textMobile": "한글은 왼쪽 영문은 오른쪽에 배치하는 규칙을 사용하였습니다.\n각각 목록에 해당하는 그래픽을 페이지 위에 얹어 놓아 조금 더 풍요롭게 내용 전달을 도와주도록 표현하였습니다.\n6단락으로 그리드를 선정한 뒤 편집자의 의도에 맞추어 위 아래를 꽉 채워 사진을 정리하였습니다. 관련된 캡션은 오른쪽에 정리하였습니다.",
+        "html": "<section class=\"project-rules project-columns\" aria-label=\"Graphic design rules\">\n      <ol>\n        <li>한글은 왼쪽 영문은 오른쪽에 배치하는 규칙을 사용하였습니다.</li>\n        <li>각각 목록에 해당하는 그래픽을 페이지 위에 얹어 놓아 조금 더 풍요롭게 내용 전달을 도와주도록 표현하였습니다.</li>\n        <li>6단락으로 그리드를 선정한 뒤 편집자의 의도에 맞추어 위 아래를 꽉 채워 사진을 정리하였습니다. 관련된 캡션은 오른쪽에 정리하였습니다.</li>\n      </ol>\n    </section>"
+      },
+      "4": {
+        "type": "video",
+        "source": "4",
+        "src": "images/space/space-03.mp4",
+        "alt": "프로젝트 이미지",
+        "html": "<figure class=\"project-media project-media--video\">\n      <video autoplay muted loop playsinline preload=\"metadata\">\n        <source src=\"images/space/space-03.mp4\" type=\"video/mp4\">\n        브라우저가 MP4 영상을 지원하지 않습니다.\n      </video>\n    </figure>"
+      }
+    }
+  }
+}

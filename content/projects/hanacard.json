@@ -1,0 +1,43 @@
+{
+  "id": "hanacard",
+  "title": "하나카드 plate 디자인",
+  "category": "GRAPHIC DESIGN",
+  "year": "2025",
+  "intro": "대한민국 각 지역의 고유한 풍경과 정서를 시각적으로 재해석한 하나카드 지역화폐 카드 디자인입니다. 철원 한탄강,\n부산 광안리해수욕장, 전남 순천만습지의 지역적 특성을 색채와 형태, 공간의 리듬으로 표현하고, 하나의 디자인\n시스템 안에서 지역별 개성과 시리즈의 일관성을 함께 담았습니다.\n총 667명이 참가한 제3회 하나카드 Plate 디자인 공모전에서 2위를 수상했습니다.",
+  "introMobile": "대한민국 각 지역의 고유한 풍경과 정서를 시각적으로 재해석한 하나카드 지역화폐 카드 디자인입니다. 철원 한탄강,\n부산 광안리해수욕장, 전남 순천만습지의 지역적 특성을 색채와 형태, 공간의 리듬으로 표현하고, 하나의 디자인\n시스템 안에서 지역별 개성과 시리즈의 일관성을 함께 담았습니다.\n총 667명이 참가한 제3회 하나카드 Plate 디자인 공모전에서 2위를 수상했습니다.",
+  "bg": "#f9f9f9",
+  "fg": "#241e1e",
+  "cover": "images/hanacard/hanacard-thumb.webp",
+  "blocks": [
+    {
+      "type": "image",
+      "source": "0",
+      "src": "images/hanacard/hanacard_1.webp",
+      "alt": "하나카드 지역화폐 Plate 디자인 메인 비주얼"
+    },
+    {
+      "type": "video",
+      "source": "1",
+      "src": "images/hanacard/hanacard_2.mp4",
+      "alt": "프로젝트 이미지"
+    },
+    {
+      "type": "image",
+      "source": "2",
+      "src": "images/hanacard/hanacard_3.webp",
+      "alt": "하나카드 지역화폐 카드 디자인 시리즈"
+    },
+    {
+      "type": "image",
+      "source": "3",
+      "src": "images/hanacard/hanacard_4.webp",
+      "alt": "하나카드 지역화폐 옥외광고 디자인"
+    },
+    {
+      "type": "image",
+      "source": "4",
+      "src": "images/hanacard/hanacard_5.webp",
+      "alt": "하나카드 지역화폐 리플릿 디자인"
+    }
+  ]
+}

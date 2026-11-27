@@ -1,6 +1,7 @@
 const crypto = require('node:crypto');
-const {validate,render,imageFile} = require('../lib/project.cjs');
-const DATA='content/projects/theia.json';
+const {validate,render,imageFile,validId} = require('../lib/project.cjs');
+const dataPath=id=>`content/projects/${id}.json`;
+const INDEX='content/projects/index.json';
 const required=['SITE_URL','GITHUB_CLIENT_ID','GITHUB_CLIENT_SECRET','ADMIN_GITHUB_LOGIN','GITHUB_REPOSITORY','GITHUB_BRANCH','SESSION_SECRET'];
 function config() {
   if (required.some(k=>!process.env[k]) || process.env.SESSION_SECRET.length<32) throw Object.assign(new Error('관리자 연결 설정이 필요합니다.'),{status:503});
@@ -31,15 +32,14 @@ async function readBody(req) {
   if(req.body!==undefined) {const raw=typeof req.body==='string'?req.body:JSON.stringify(req.body);if(Buffer.byteLength(raw)>4300000)error(413,'요청이 너무 큽니다.');try{return JSON.parse(raw)}catch{error(400,'잘못된 요청입니다.')}}
   let raw='',size=0;for await(const b of req){size+=b.length;if(size>4300000)error(413,'요청이 너무 큽니다.');raw+=b;}try{return JSON.parse(raw)}catch{error(400,'잘못된 요청입니다.');}
 }
-async function snapshot(c,s) {
+async function snapshot(c,s,id='theia') {
   const root=`/repos/${c.GITHUB_REPOSITORY}`;
   const read=async(path,label)=>{try{return await github(s.token,path)}catch(e){if(e.githubStatus===404)error(502,`${label} 읽기 실패 (404) · 저장소: ${c.GITHUB_REPOSITORY} · 브랜치: ${JSON.stringify(c.GITHUB_BRANCH)}. Vercel의 GITHUB_BRANCH가 main인지, GitHub App에 이 저장소의 Contents 읽기/쓰기 권한이 있는지 확인해 주세요.`);throw e;}};
   const ref=await read(`${root}/git/ref/heads/${encodeURIComponent(c.GITHUB_BRANCH)}`,'브랜치'),commit=await read(`${root}/git/commits/${ref.object.sha}`,'커밋'),tree=await read(`${root}/git/trees/${commit.tree.sha}?recursive=1`,'파일 목록');
   if(tree.truncated)error(503,'저장소 파일 목록이 너무 큽니다.');
-  const entry=tree.tree.find(x=>x.path===DATA);
-  if(!entry)error(409,'초기 연결 파일이 아직 GitHub에 배포되지 않았습니다.');
-  const blob=await read(`${root}/git/blobs/${entry.sha}`,'THEIA 게시 데이터');
-  return {root,head:ref.object.sha,tree:commit.tree.sha,files:tree.tree,blob:entry.sha,project:JSON.parse(Buffer.from(blob.content,'base64').toString())};
+  const entry=tree.tree.find(x=>x.path===dataPath(id));
+  const blob=entry?await read(`${root}/git/blobs/${entry.sha}`,'프로젝트 게시 데이터'):null;
+  return {root,head:ref.object.sha,tree:commit.tree.sha,files:tree.tree,blob:entry?.sha||null,project:blob?JSON.parse(Buffer.from(blob.content,'base64').toString()):null};
 }
 async function handler(req,res) {
   res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');
@@ -68,34 +68,42 @@ async function handler(req,res) {
     if(action==='session'&&req.method==='GET')return json(200,{authenticated:true,login:s.login,csrf:s.csrf,site:c.SITE_URL});
     if(req.method==='POST'&&(req.headers.origin!==c.SITE_URL||req.headers['x-csrf-token']!==s.csrf))error(403,'올바른 관리자 화면에서 다시 시도해 주세요.');
     if(action==='logout'&&req.method==='POST'){res.setHeader('Set-Cookie',cookie('archive_session','',0));return json(200,{ok:true});}
-    if(action==='project'&&req.method==='GET'){const snap=await snapshot(c,s);return json(200,{project:snap.project,version:snap.blob});}
+    if(action==='project'&&req.method==='GET'){const id=url.searchParams.get('id')||'theia';if(!validId(id))error(400,'프로젝트 주소가 올바르지 않습니다.');const snap=await snapshot(c,s,id);return json(200,{project:snap.project,version:snap.blob});}
     if(action==='upload'&&req.method==='POST') {
       const body=await readBody(req),file=imageFile(body.data),blob=await github(s.token,`/repos/${c.GITHUB_REPOSITORY}/git/blobs`,'POST',{content:file.bytes.toString('base64'),encoding:'base64'});
       const ticket=seal({kind:'upload',path:file.path,sha:blob.sha,login:s.login,exp:Date.now()+3600000},c.SESSION_SECRET);
       return json(200,{path:file.path,ticket});
     }
     if(action==='publish'&&req.method==='POST') {
-      const body=await readBody(req),p=validate(body.project),snap=await snapshot(c,s);
+      const body=await readBody(req),p=validate(body.project),snap=await snapshot(c,s,p.id);
+      if(!snap.blob&&snap.files.some(f=>f.path===`${p.id}.html`))error(409,'같은 주소의 페이지가 이미 존재합니다.');
       if(body.version!==snap.blob)error(409,'다른 창이나 GitHub에서 내용이 바뀌었습니다. 초안을 보관하고 최신 게시본을 다시 불러와 주세요.');
-      if(!Array.isArray(body.uploads)||body.uploads.length>80)error(400,'업로드 목록을 확인해 주세요.');
+      if(!Array.isArray(body.uploads)||body.uploads.length>81)error(400,'업로드 목록을 확인해 주세요.');
       const uploads=body.uploads.map(t=>unseal(t,c.SESSION_SECRET));
       if(uploads.some(t=>!t||t.kind!=='upload'||t.login!==s.login))error(400,'업로드가 만료되었습니다. 다시 게시해 주세요.');
       const existing=new Set(snap.files.filter(f=>f.type==='blob').map(f=>f.path));
-      for(const b of p.blocks)if(b.src&&!existing.has(b.src)&&!uploads.some(u=>u.path===b.src))error(400,'이미지 파일을 찾을 수 없습니다. 다시 업로드해 주세요.');
+      for(const b of [...p.blocks,{src:p.cover}])if(b.src&&!existing.has(b.src)&&!uploads.some(u=>u.path===b.src))error(400,'이미지 파일을 찾을 수 없습니다. 다시 업로드해 주세요.');
+      if(!p.cover)p.cover=p.blocks.find(b=>b.type==='image')?.src;
+      if(!p.cover)error(400,'WORKS에 표시할 썸네일 이미지를 추가해 주세요.');
+      const indexEntry=snap.files.find(f=>f.path===INDEX);
+      let catalog=[];if(indexEntry){const blob=await github(s.token,`${snap.root}/git/blobs/${indexEntry.sha}`);catalog=JSON.parse(Buffer.from(blob.content,'base64').toString());}
+      const item={id:p.id,title:p.title,category:p.category,year:p.year,cover:p.cover};
+      const i=catalog.findIndex(x=>x.id===p.id);if(i<0)catalog.unshift(item);else catalog[i]=item;
       const revision=crypto.randomUUID();const saved={...p,revision,updatedAt:new Date().toISOString()};
-      const entries=[{path:DATA,mode:'100644',type:'blob',content:JSON.stringify(saved,null,2)+'\n'},{path:'theia.html',mode:'100644',type:'blob',content:render(saved)}];
-      for(const u of new Map(uploads.filter(u=>p.blocks.some(b=>b.src===u.path)).map(u=>[u.path,u])).values())entries.push({path:u.path,mode:'100644',type:'blob',sha:u.sha});
+      const entries=[{path:dataPath(p.id),mode:'100644',type:'blob',content:JSON.stringify(saved,null,2)+'\n'},{path:`${p.id}.html`,mode:'100644',type:'blob',content:render(saved)},{path:INDEX,mode:'100644',type:'blob',content:JSON.stringify(catalog,null,2)+'\n'}];
+      for(const u of new Map(uploads.filter(u=>(p.cover===u.path||p.blocks.some(b=>b.src===u.path))).map(u=>[u.path,u])).values())entries.push({path:u.path,mode:'100644',type:'blob',sha:u.sha});
       const tree=await github(s.token,`${snap.root}/git/trees`,'POST',{base_tree:snap.tree,tree:entries});
-      const commit=await github(s.token,`${snap.root}/git/commits`,'POST',{message:`Publish THEIA (${revision})`,tree:tree.sha,parents:[snap.head],author:{name:s.login,email:`${s.id}+${s.login}@users.noreply.github.com`}});
+      const commit=await github(s.token,`${snap.root}/git/commits`,'POST',{message:`Publish ${p.title} (${revision})`,tree:tree.sha,parents:[snap.head],author:{name:s.login,email:`${s.id}+${s.login}@users.noreply.github.com`}});
       await github(s.token,`${snap.root}/git/refs/heads/${encodeURIComponent(c.GITHUB_BRANCH)}`,'PATCH',{sha:commit.sha,force:false});
       const bytes=Buffer.from(entries[0].content),version=crypto.createHash('sha1').update(Buffer.concat([Buffer.from(`blob ${bytes.length}\0`),bytes])).digest('hex');
-      return json(200,{revision,commit:commit.sha,version,project:saved,url:`${c.SITE_URL}/theia.html`,message:'GitHub 저장 완료 · 배포 확인 중'});
+      return json(200,{revision,commit:commit.sha,version,project:saved,url:`${c.SITE_URL}/${p.id}.html`,message:'GitHub 저장 완료 · 배포 확인 중'});
     }
     if(action==='status'&&req.method==='GET') {
+      const id=url.searchParams.get('id')||'theia';if(!validId(id))error(400,'프로젝트 주소를 확인해 주세요.');
       const revision=url.searchParams.get('revision');if(!/^[a-f0-9-]{36}$/.test(revision||''))error(400,'게시 번호를 확인해 주세요.');
-      const r=await fetch(`${c.SITE_URL}/${DATA}?revision=${revision}`,{cache:'no-store',signal:AbortSignal.timeout(10000)});
+      const r=await fetch(`${c.SITE_URL}/${dataPath(id)}?revision=${revision}`,{cache:'no-store',signal:AbortSignal.timeout(10000)});
       let deployed=false;try{deployed=r.ok&&(await r.json()).revision===revision;}catch{}
-      return json(200,{deployed,url:`${c.SITE_URL}/theia.html`});
+      return json(200,{deployed,url:`${c.SITE_URL}/${id}.html`});
     }
     error(405,'지원되지 않는 요청입니다.');
   }catch(e){json(e.status||500,{error:e.status?e.message:'요청을 완료하지 못했습니다. 잠시 후 다시 시도해 주세요.'});}

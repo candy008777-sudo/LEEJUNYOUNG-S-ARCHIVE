@@ -3,3 +3,5 @@
 .publish-bar a{color:#111;text-decoration:underline}
 .publish-bar button{font-size:12px}
 .publish-bar [hidden]{display:none}
+
+.publish-cover{display:flex;gap:12px;align-items:center;padding:12px 24px;border-bottom:1px solid #ddd;font-size:13px;flex-wrap:wrap}.publish-cover small{color:#666}
