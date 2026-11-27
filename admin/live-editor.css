@@ -1,0 +1,9 @@
+.block-studio.live-editor .workspace{display:grid;grid-template-columns:minmax(320px,1fr) minmax(330px,1fr);gap:24px;align-items:start;padding:24px}
+.block-studio.live-editor .editor{width:100%;min-width:0;padding:28px;margin:0;box-sizing:border-box}
+.block-studio.live-editor .preview-section{display:block;position:sticky;top:88px;width:100%;min-width:0;margin:0}
+.block-studio.live-editor.preview-hidden .preview-section{display:none}.block-studio.live-editor.preview-hidden .workspace{display:block}.block-studio.live-editor.preview-hidden .editor{max-width:860px;margin:auto}
+.block-studio.live-editor .preview-wrap{padding:12px;overflow:hidden}.block-studio.live-editor .preview-toolbar{background:white;padding:12px;border:1px solid #ddd;margin-bottom:0;flex-wrap:wrap;gap:8px}
+.block-studio.live-editor #intro{white-space:pre-wrap;min-height:220px;letter-spacing:normal;font-weight:400;overflow-wrap:break-word}.block-studio.live-editor #title{letter-spacing:normal;font-weight:400}
+.copy-modes{margin-bottom:16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.copy-modes strong{font-size:12px;margin-right:8px}.copy-modes button{font-size:12px}.copy-modes button[aria-pressed=true]{background:#3858e9;color:white}.copy-modes p,.type-note{font:11px/1.7 -apple-system,BlinkMacSystemFont,sans-serif;color:#777;width:100%;margin:8px 0}.type-note{border-bottom:1px solid #eee;padding-bottom:12px;margin-bottom:24px}
+.block-studio .fields input[id$="-hex"]{font:14px/1.5 monospace;margin-top:8px;display:block;width:100%;padding:8px}.block-studio .fields input[aria-invalid=true]{border-color:#c52525}.block-studio .fields small{display:block;color:#777;font-size:11px;margin-top:6px}
+@media(max-width:900px){.block-studio.live-editor .workspace{grid-template-columns:1fr}.block-studio.live-editor .preview-section{position:static}.block-studio.live-editor .editor{padding:24px}}

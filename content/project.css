@@ -1,0 +1,12 @@
+.cms-content {display:flex;flex-direction:column;gap:60px;padding-bottom:60px}
+.cms-content img,.cms-content video {display:block;width:100%;height:auto}
+.cms-web,.cms-mobile {white-space:pre-wrap;overflow-wrap:break-word}
+.cms-mobile {display:none}
+@media(max-width:767px) {
+  .project-page .project-heading > p {font-size:14pt}
+  .mobile-stacked-title > span {display:block}
+  .cms-web {display:none}
+  .cms-mobile {display:inline}
+  .project-page .cms-content {gap:10px}
+  .cms-content > * {margin-block:0}
+}

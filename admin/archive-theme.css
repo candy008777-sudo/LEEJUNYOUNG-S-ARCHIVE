@@ -1,0 +1,110 @@
+/* Dashboard chrome only. The portfolio iframe and its measured text styles stay independent. */
+.block-studio .archive-editor-label {
+  font: 400 11px/1.3 Helvetica, Arial, sans-serif;
+  color: #666;
+  white-space: nowrap;
+  margin-right: 12px;
+}
+.block-studio .document-name {display: none;}
+body.block-studio {
+  --blue: #111;
+  --line: #d8d8d8;
+  background: #f1f1ef;
+  color: #111;
+  font-family: Helvetica, Arial, sans-serif;
+  font-weight: 400;
+}
+.block-studio main > header,
+.block-studio > aside,
+.block-studio .settings-panel,
+.block-studio .editor,
+.block-studio .fields,
+.block-studio.live-editor .preview-toolbar {
+  background: #f9f9f9;
+  box-shadow: none;
+}
+.block-studio .studio-mark {
+  background: transparent;
+  color: #000;
+  width: auto;
+  height: auto;
+  padding-left: 20px;
+  white-space: nowrap;
+  font-family: Helvetica, Arial, sans-serif;
+  font-style: italic;
+  font-size: clamp(12px, 1.7vw, 26px);
+  font-weight: 400;
+  letter-spacing: -.035em;
+}
+@media (max-width: 1400px) {
+  .block-studio .document-name {display: none;}
+}
+@media (max-width: 600px) {
+  .block-studio .studio-mark {padding-left: 8px;}
+  .block-studio main > header {height: auto; min-height: 64px; flex-wrap: wrap; padding-bottom: 6px;}
+}
+.block-studio .document-name {
+  color: #111;
+  font-size: 14px;
+  font-style: italic;
+  letter-spacing: -.035em;
+}
+.block-studio .brand {
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -.045em;
+}
+.block-studio .brand span {font-size: 11px; font-style: normal; letter-spacing: .06em;}
+.block-studio button,
+.block-studio .fields input,
+.block-studio .fields select {
+  border-radius: 0;
+  box-shadow: none;
+  font-family: Helvetica, Arial, sans-serif;
+}
+.block-studio button {background: transparent; color: #111;}
+.block-studio button:hover {background: #e9e9e6; color: #111;}
+.block-studio .blue,
+.block-studio .primary,
+.block-studio .copy-modes button[aria-pressed=true],
+.block-studio .preview-toolbar button[aria-pressed=true] {
+  background: #111;
+  border-color: #111;
+  color: #f9f9f9;
+}
+.block-studio .blue:hover,
+.block-studio .primary:hover {background: #333; color: #fff;}
+.block-studio #projects button {border-radius: 0; border-bottom: 1px solid var(--line);}
+.block-studio #projects button.active,
+.block-studio #outline-items button.selected {background: #e8e8e5; color: #111;}
+.block-studio #outline-items button {background: transparent;}
+.block-studio .notice {background: #f9f9f9; color: #666;}
+.block-studio .editor {border: 1px solid var(--line);}
+.block-studio #title,
+.block-studio #intro,
+.block-studio .block,
+.block-studio .block textarea {background: transparent;}
+.block-studio .block.selected {border-color: #111;}
+.block-studio .block input[type=file] {background: #f1f1ef; border-color: #bcbcbc;}
+.block-studio .block input[type=file]::file-selector-button {
+  background: #f9f9f9;
+  color: #111;
+  border: 1px solid #bcbcbc;
+  border-radius: 0;
+  padding: 7px 10px;
+  margin-right: 10px;
+  font: inherit;
+  cursor: pointer;
+}
+.block-studio .copy-modes strong,
+.block-studio .settings-panel h2,
+.block-studio .block-outline h3,
+.block-studio aside h2 {font-weight: 400;}
+.block-studio .type-note,
+.block-studio .copy-modes p {font-family: Helvetica, Arial, sans-serif;}
+.block-studio.live-editor .preview-wrap {background: #e8e8e5; border-color: var(--line);}
+.block-studio .dot {background: #111; box-shadow: none;}
+.block-studio .inserter {background: #f9f9f9; box-shadow: 0 8px 24px #0000000d;}
+.block-studio .add-block button {background: transparent;}
+.block-studio #toast {background: #111; color: #f9f9f9; border-radius: 0;}

@@ -1,0 +1,24 @@
+{
+  "id": "theia",
+  "title": "THEIA",
+  "category": "BRAND EXPERIENCE",
+  "year": "2025",
+  "intro": "THEIA는 러닝에 필요한 정보를 시야 안에서 실시간으로 제공하는 AR 스마트 아이웨어 브랜드입니다.\n러너가 움직임의 흐름을 유지하면서 페이스, 거리, 경로 등의 정보를 직관적으로 확인할 수 있도록 설계해,\n더욱 자유롭고 몰입도 높은 러닝 경험을 제안합니다.",
+  "bg": "#f9f9f9",
+  "fg": "#241e1e",
+  "colorsEdited": false,
+  "blocks": [
+    {
+      "type": "image",
+      "src": "images/theia/theia_1.webp",
+      "alt": "러닝 중인 인물과 THEIA 로고"
+    },
+    {
+      "type": "video",
+      "src": "images/theia/theia_2.mp4",
+      "alt": "THEIA 브랜드 영상 2"
+    }
+  ],
+  "revision": "initial",
+  "introMobile": "THEIA는 러닝에 필요한 정보를 시야 안에서 실시간으로 제공하는 AR 스마트 아이웨어 브랜드입니다.\n러너가 움직임의 흐름을 유지하면서 페이스, 거리, 경로 등의 정보를 직관적으로 확인할 수 있도록 설계해,\n더욱 자유롭고 몰입도 높은 러닝 경험을 제안합니다."
+}

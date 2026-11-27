@@ -1,0 +1,54 @@
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const {validate,render,imageFile}=require('../lib/project.cjs');
+const handler=require('../api/admin.js');const seed=require('../content/projects/theia.json');
+const secret='test-only-secret-'.repeat(4);
+Object.assign(process.env,{SITE_URL:'https://portfolio.example',GITHUB_CLIENT_ID:'test',GITHUB_CLIENT_SECRET:'test',ADMIN_GITHUB_LOGIN:'owner',GITHUB_REPOSITORY:'owner/repo',GITHUB_BRANCH:'main',SESSION_SECRET:secret});
+function session(extra={}){return handler._test.seal({token:'test-token',login:'owner',id:12,csrf:'csrf',exp:Date.now()+60000,...extra},secret);}
+async function request(action,{method='GET',body,authenticated=true,csrf='csrf',origin='https://portfolio.example',cookie}={}){
+  const req={url:`/api/admin?action=${action}`,method,body,headers:{cookie:cookie??(authenticated?'archive_session='+session():''),origin,'x-csrf-token':csrf}};
+  const res={statusCode:200,headers:{},setHeader(k,v){this.headers[k]=v},end(s){this.body=s}};await handler(req,res);return {...res,data:res.body?JSON.parse(res.body):null};
+}
+test('schema and HTML escaping preserve responsive copy and prevent injected markup',()=>{
+  const p=validate({...seed,title:'<script>alert(1)</script>',introMobile:'mobile\n  copy',blocks:[{type:'text',text:'<img onerror=x>',textMobile:'모바일'}]});
+  const html=render(p);assert.ok(!html.includes('<script>'));assert.ok(html.includes('&lt;script&gt;'));assert.ok(html.includes('mobile\n  copy'));assert.ok(html.includes('cms-mobile'));assert.ok(html.includes('모바일'));
+  for(const src of ['../.env','images/../secret.png','https://evil.test/x.png','images/x.svg'])assert.throws(()=>validate({...seed,blocks:[{type:'image',src}]}));
+  assert.throws(()=>validate({...seed,id:'nexus'}));assert.throws(()=>validate({...seed,bg:'red;display:none'}));
+});
+test('encrypted sessions reject tampering, expiry, wrong key',()=>{
+  const token=session();assert.equal(handler._test.unseal(token,secret).login,'owner');assert.equal(handler._test.unseal(token.slice(0,20)+'x'+token.slice(21),secret),null);assert.equal(handler._test.unseal(token,'bad'),null);assert.equal(handler._test.unseal(session({exp:1}),secret),null);
+});
+test('image validation checks signatures and content-addressed names',()=>{
+  const png='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=';
+  assert.match(imageFile(png).path,/^images\/uploads\/[a-f0-9]{64}\.png$/);
+  assert.throws(()=>imageFile('data:image/png;base64,PHNjcmlwdD4='));assert.throws(()=>imageFile('data:image/svg+xml;base64,PHN2Zz4='));
+});
+test('authentication, owner and CSRF guards fail closed',async()=>{
+  assert.equal((await request('publish',{method:'POST',body:{},authenticated:false})).statusCode,401);
+  assert.equal((await request('publish',{method:'POST',body:{},csrf:'bad'})).statusCode,403);
+  assert.equal((await request('publish',{method:'POST',body:{},origin:'https://evil.example'})).statusCode,403);
+  assert.equal((await request('publish',{method:'POST',body:{},cookie:'archive_session='+session({login:'outsider'})})).statusCode,401);
+  assert.equal((await request('callback&code=x&state=bad',{authenticated:false})).statusCode,403);
+  assert.deepEqual((await request('session',{authenticated:false})).data,{authenticated:false});
+});
+test('publish uses one atomic commit, rejects stale baseline, and retains existing files',async()=>{
+  const previous=global.fetch,calls=[];
+  global.fetch=async(url,options={})=>{
+    calls.push({url,options});let value;
+    if(url.includes('/git/ref/heads/'))value={object:{sha:'head'}};
+    else if(url.endsWith('/git/commits/head'))value={tree:{sha:'tree'}};
+    else if(url.includes('/git/trees/tree?'))value={tree:[{path:'content/projects/theia.json',type:'blob',sha:'version'},...seed.blocks.map(b=>({path:b.src,type:'blob',sha:'media'}))]};
+    else if(url.endsWith('/git/blobs/version'))value={content:Buffer.from(JSON.stringify(seed)).toString('base64')};
+    else if(url.endsWith('/git/trees'))value={sha:'newtree'};
+    else if(url.endsWith('/git/commits'))value={sha:'newcommit'};
+    else if(url.endsWith('/git/refs/heads/main'))value={};
+    else throw Error('Unexpected '+url);
+    return {ok:true,status:200,json:async()=>value};
+  };
+  try{
+    const conflict=await request('publish',{method:'POST',body:{project:seed,version:'stale',uploads:[]}});assert.equal(conflict.statusCode,409);assert.equal(calls.filter(x=>x.options.method==='POST').length,0);
+    const result=await request('publish',{method:'POST',body:{project:seed,version:'version',uploads:[]}});assert.equal(result.statusCode,200);assert.equal(result.data.commit,'newcommit');assert.match(result.data.version,/^[a-f0-9]{40}$/);
+    const tree=JSON.parse(calls.find(x=>x.url.endsWith('/git/trees')).options.body);assert.equal(tree.base_tree,'tree');assert.deepEqual(tree.tree.map(x=>x.path),['content/projects/theia.json','theia.html']);
+    const update=JSON.parse(calls.find(x=>x.options.method==='PATCH').options.body);assert.equal(update.force,false);
+    const missing=await request('publish',{method:'POST',body:{project:{...seed,blocks:[{type:'image',src:'images/missing.png'}]},version:'version',uploads:[]}});assert.equal(missing.statusCode,400);
+  }finally{global.fetch=previous;}
+});
