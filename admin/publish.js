@@ -40,11 +40,29 @@
   const coverLabel=document.createElement('label');coverLabel.className='publish-cover';coverLabel.textContent='WORKS 썸네일 ';const coverInput=document.createElement('input');coverInput.type='file';coverInput.accept='image/webp,image/png,image/jpeg,image/gif';coverLabel.append(coverInput);bar.after(coverLabel);
   const coverHint=document.createElement('small');coverHint.textContent='선택하지 않으면 첫 번째 이미지를 사용합니다. 이미지 파일당 3MB 이하.';coverLabel.append(coverHint);
   coverInput.onchange=async()=>{const p=active();const src=await upload(coverInput.files[0],'image');if(src){p.cover=src;changed();toast('WORKS 썸네일을 선택했습니다. 게시하면 반영됩니다.')}coverInput.value='';};
+  const historyButton=document.createElement('button');historyButton.textContent='버전 기록';historyButton.id='project-history';historyButton.hidden=true;publishButton.before(historyButton);
+  const historyDialog=document.createElement('dialog');historyDialog.className='history-dialog';historyDialog.setAttribute('aria-labelledby','history-title');historyDialog.innerHTML='<header><h2 id="history-title">게시 버전 기록</h2><button type="button" class="history-close" aria-label="버전 기록 닫기">×</button></header><p>과거 버전을 초안으로 불러온 뒤 미리보기를 확인하세요. 다시 게시하기 전까지 실제 사이트는 바뀌지 않습니다.</p><div class="history-list" role="status"></div><button class="history-more" hidden>이전 기록 더 보기</button>';
+  document.body.append(historyDialog);historyDialog.querySelector('.history-close').onclick=()=>historyDialog.close();
+  let historyProject=null,historyPage=1;
+  const historyList=historyDialog.querySelector('.history-list'),more=historyDialog.querySelector('.history-more');
+  async function loadHistory(){
+    more.disabled=true;
+    try{const result=await api(`action=history&id=${encodeURIComponent(historyProject.id)}&page=${historyPage}`);
+      if(historyPage===1)historyList.replaceChildren();
+      if(!result.items.length&&historyPage===1)historyList.textContent='아직 게시 기록이 없습니다. 처음 게시하면 버전이 기록됩니다.';
+      for(const item of result.items){const row=document.createElement('article'),label=document.createElement('div'),date=document.createElement('strong'),detail=document.createElement('small'),restore=document.createElement('button');
+        date.textContent=new Date(item.date).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});detail.textContent=item.sha.slice(0,7)+' · '+item.message;label.append(date,detail);restore.textContent='이 버전 불러오기';row.append(label,restore);historyList.append(row);
+        restore.onclick=async()=>{if(!confirm('선택한 프로젝트의 현재 초안을 이 버전으로 바꿀까요? 저장하지 않은 수정 내용은 사라집니다. 실제 사이트는 다시 게시해야 변경됩니다.'))return;
+          restore.disabled=true;try{const result=await api(`action=revision&id=${encodeURIComponent(historyProject.id)}&commit=${item.sha}`);current=historyProject.id;replaceProject(result.project,result.version);changed();historyDialog.close();status.textContent='과거 버전을 초안으로 불러왔습니다. 확인 후 프로젝트 게시를 누르면 새 버전으로 복원됩니다.';}catch(e){status.textContent=e.message;detail.textContent=e.message;}finally{restore.disabled=false;}};
+      }more.hidden=!result.hasMore;historyPage++;
+    }catch(e){historyList.textContent=e.message;}finally{more.disabled=false;}
+  }
+  historyButton.onclick=()=>{if(busy)return;historyProject={id:active().id,title:active().title};historyPage=1;historyDialog.querySelector('h2').textContent=historyProject.title+' · 버전 기록';historyList.textContent='기록을 불러오는 중…';more.hidden=true;historyDialog.showModal();loadHistory();};more.onclick=loadHistory;
   async function init(){
     try{
       const auth=await api('action=session');
       if(!auth.authenticated){$('#admin-login').hidden=false;status.textContent='초안 편집 가능 · 실제 게시하려면 GitHub에 로그인해 주세요.';return;}
-      session=auth;$('#load-published').hidden=false;$('#admin-logout').hidden=false;
+      session=auth;historyButton.hidden=false;$('#load-published').hidden=false;$('#admin-logout').hidden=false;
       // Existing draft versions stay intact so stale edits cannot overwrite newer commits.
       for(const p of projects){if(p.baseVersion!==undefined)continue;if(localStorage.getItem(originalKey))continue;const data=await api('action=project&id='+encodeURIComponent(p.id));if(data.project){p.baseVersion=data.version;}else p.baseVersion=null;}
       status.textContent=`${auth.login} 로그인됨 · 프로젝트를 선택하거나 새 프로젝트를 추가해 주세요.`;

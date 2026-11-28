@@ -13,7 +13,7 @@
   const stylesheet=link=>new Promise((resolve,reject)=>{if(link.sheet)return resolve();link.addEventListener('load',resolve,{once:true});link.addEventListener('error',()=>reject(Error('Stylesheet unavailable')),{once:true});});
   try{
     await Promise.race([(async()=>{
-      for(const src of ['legacy-demo.js','original-preview.js','block-editor.js','live-editor.js','publish.js'])await load(src+'?v=20261128-editor-polish');
+      for(const src of ['legacy-demo.js','original-preview.js','block-editor.js','live-editor.js','publish.js'])await load(src+'?v=20261128-history');
       await dataReady;
       await Promise.all([...document.querySelectorAll('link[rel="stylesheet"]')].map(stylesheet));
     })(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Editor loading timed out')),30000);})]);

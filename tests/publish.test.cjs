@@ -79,3 +79,20 @@ test('new project creates its page and WORKS catalog atomically, duplicate URL i
  occupied=true;assert.equal((await request('publish',{method:'POST',body:{project:p,version:null,uploads:[]}})).statusCode,409);
  }finally{global.fetch=previous;}
 });
+test('history is private and restores a past draft against the latest baseline without writing',async()=>{
+ assert.equal((await request('history&id=theia',{authenticated:false})).statusCode,401);
+ assert.equal((await request('history&id=index')).statusCode,400);
+ assert.equal((await request('revision&id=theia&commit=invalid')).statusCode,400);
+ const previous=global.fetch,calls=[],sha='a'.repeat(40);
+ global.fetch=async(url,options={})=>{calls.push({url,options});let value;
+ if(url.includes('/commits?path='))value=[{sha,commit:{author:{date:'2026-11-27T12:00:00Z'},message:'Publish THEIA'}}];
+ else if(url.includes('/git/ref/heads/'))value={object:{sha:'head'}};
+ else if(url.endsWith('/git/commits/head'))value={tree:{sha:'currenttree'}};
+ else if(url.endsWith('/git/commits/'+sha))value={tree:{sha:'oldtree'}};
+ else if(url.includes('/git/trees/'))value={tree:[{path:'content/projects/theia.json',type:'blob',sha:url.includes('oldtree')?'oldblob':'currentblob'}]};
+ else if(url.includes('/git/blobs/'))value={content:Buffer.from(JSON.stringify({...seed,title:url.includes('oldblob')?'Old title':'Current title'})).toString('base64')};
+ else throw Error(url);return {ok:true,status:200,json:async()=>value};};
+ try{const list=await request('history&id=theia');assert.equal(list.data.items[0].sha,sha);assert.equal(list.data.hasMore,false);
+ const old=await request('revision&id=theia&commit='+sha);assert.equal(old.data.project.title,'Old title');assert.equal(old.data.version,'currentblob');assert.equal(calls.some(x=>x.options.method!=='GET'),false);
+ }finally{global.fetch=previous;}
+});

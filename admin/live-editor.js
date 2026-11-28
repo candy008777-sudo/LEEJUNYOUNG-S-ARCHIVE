@@ -1,6 +1,6 @@
 (()=>{
 const style=document.createElement('link');style.rel='stylesheet';style.href='live-editor.css';document.head.append(style);
-const theme=document.createElement('link');theme.rel='stylesheet';theme.href='archive-theme.css?v=20261128-editor-polish';document.head.append(theme);
+const theme=document.createElement('link');theme.rel='stylesheet';theme.href='archive-theme.css?v=20261128-history';document.head.append(theme);
 document.body.classList.add('live-editor','settings-hidden');document.body.classList.toggle('list-hidden',window.innerWidth<=1000);$('#toggle-list').setAttribute('aria-expanded',window.innerWidth>1000);$('#settings-toggle').setAttribute('aria-expanded','false');
 $('#preview-toggle').textContent='미리보기 숨기기';$('#preview-toggle').setAttribute('aria-pressed','true');$('#preview-toggle').onclick=()=>{const hidden=document.body.classList.toggle('preview-hidden');$('#preview-toggle').textContent=hidden?'미리보기 표시':'미리보기 숨기기';$('#preview-toggle').setAttribute('aria-pressed',!hidden);fitOriginal()};
 const modes=document.createElement('div');modes.className='copy-modes';modes.innerHTML='<strong>설명 글 편집</strong><button type="button" id="copy-web" aria-pressed="true">웹</button><button type="button" id="copy-mobile" aria-pressed="false">모바일</button><button type="button" id="copy-reset">모바일을 웹과 동일하게</button><p>Enter = 줄바꿈 · 연속 공백과 빈 줄도 유지됩니다. 웹과 모바일은 각각 편집할 수 있어요.</p>';$('#intro').closest('label').before(modes);

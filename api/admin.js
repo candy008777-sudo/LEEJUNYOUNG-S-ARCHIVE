@@ -32,10 +32,10 @@ async function readBody(req) {
   if(req.body!==undefined) {const raw=typeof req.body==='string'?req.body:JSON.stringify(req.body);if(Buffer.byteLength(raw)>4300000)error(413,'요청이 너무 큽니다.');try{return JSON.parse(raw)}catch{error(400,'잘못된 요청입니다.')}}
   let raw='',size=0;for await(const b of req){size+=b.length;if(size>4300000)error(413,'요청이 너무 큽니다.');raw+=b;}try{return JSON.parse(raw)}catch{error(400,'잘못된 요청입니다.');}
 }
-async function snapshot(c,s,id='theia') {
+async function snapshot(c,s,id='theia',revision=null) {
   const root=`/repos/${c.GITHUB_REPOSITORY}`;
   const read=async(path,label)=>{try{return await github(s.token,path)}catch(e){if(e.githubStatus===404)error(502,`${label} 읽기 실패 (404) · 저장소: ${c.GITHUB_REPOSITORY} · 브랜치: ${JSON.stringify(c.GITHUB_BRANCH)}. Vercel의 GITHUB_BRANCH가 main인지, GitHub App에 이 저장소의 Contents 읽기/쓰기 권한이 있는지 확인해 주세요.`);throw e;}};
-  const ref=await read(`${root}/git/ref/heads/${encodeURIComponent(c.GITHUB_BRANCH)}`,'브랜치'),commit=await read(`${root}/git/commits/${ref.object.sha}`,'커밋'),tree=await read(`${root}/git/trees/${commit.tree.sha}?recursive=1`,'파일 목록');
+  const ref=revision?{object:{sha:revision}}:await read(`${root}/git/ref/heads/${encodeURIComponent(c.GITHUB_BRANCH)}`,'브랜치'),commit=await read(`${root}/git/commits/${ref.object.sha}`,'커밋'),tree=await read(`${root}/git/trees/${commit.tree.sha}?recursive=1`,'파일 목록');
   if(tree.truncated)error(503,'저장소 파일 목록이 너무 큽니다.');
   const entry=tree.tree.find(x=>x.path===dataPath(id));
   const blob=entry?await read(`${root}/git/blobs/${entry.sha}`,'프로젝트 게시 데이터'):null;
@@ -69,6 +69,18 @@ async function handler(req,res) {
     if(req.method==='POST'&&(req.headers.origin!==c.SITE_URL||req.headers['x-csrf-token']!==s.csrf))error(403,'올바른 관리자 화면에서 다시 시도해 주세요.');
     if(action==='logout'&&req.method==='POST'){res.setHeader('Set-Cookie',cookie('archive_session','',0));return json(200,{ok:true});}
     if(action==='project'&&req.method==='GET'){const id=url.searchParams.get('id')||'theia';if(!validId(id))error(400,'프로젝트 주소가 올바르지 않습니다.');const snap=await snapshot(c,s,id);return json(200,{project:snap.project,version:snap.blob});}
+    if((action==='history'||action==='revision')&&req.method==='GET') {
+      const id=url.searchParams.get('id');if(!validId(id))error(400,'프로젝트 주소를 확인해 주세요.');
+      if(action==='history'){
+        const page=Number(url.searchParams.get('page')||1);if(!Number.isInteger(page)||page<1||page>10000)error(400,'기록 페이지가 올바르지 않습니다.');
+        const commits=await github(s.token,`/repos/${c.GITHUB_REPOSITORY}/commits?path=${encodeURIComponent(dataPath(id))}&sha=${encodeURIComponent(c.GITHUB_BRANCH)}&per_page=20&page=${page}`);
+        return json(200,{items:commits.map(x=>({sha:x.sha,date:x.commit.author?.date||x.commit.committer?.date,message:x.commit.message.split('\n')[0]})),hasMore:commits.length===20});
+      }
+      const revision=url.searchParams.get('commit');if(!/^[a-f0-9]{40}$/.test(revision||''))error(400,'버전 번호를 확인해 주세요.');
+      const [old,latest]=await Promise.all([snapshot(c,s,id,revision),snapshot(c,s,id)]);
+      if(!old.project)error(404,'이 버전에는 프로젝트 데이터가 없습니다.');
+      return json(200,{project:old.project,version:latest.blob,restoredFrom:revision});
+    }
     if(action==='upload'&&req.method==='POST') {
       const body=await readBody(req),file=imageFile(body.data),blob=await github(s.token,`/repos/${c.GITHUB_REPOSITORY}/git/blobs`,'POST',{content:file.bytes.toString('base64'),encoding:'base64'});
       const ticket=seal({kind:'upload',path:file.path,sha:blob.sha,login:s.login,exp:Date.now()+3600000},c.SESSION_SECRET);
